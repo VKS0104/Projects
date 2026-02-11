@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <title>Document</title>
+    <style>
+        body {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        #root {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: plum;
+        }
+
+        #outerBox {
+            border: 2px solid black;
+            height: 400px;
+            width: 300px;
+            background-color: aliceblue;
+            padding: 8px;
+            
+        }
+        #area{
+            position: relative;
+            height: 380px;
+            width: 280px;
+        }
+
+        #innerBox {
+            position: absolute;
+            left:20px;
+            top:100px;
+            background-color: red;
+            height: 50px;
+            width: 50px;
+        }
+
+        #scoreBoard {
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        //babel transpiler
+        //select that node
+        const rootEle = document.querySelector("#root");
+        let score=0;
+
+        function ClickBoxGame() {
+            //logic
+            function handleClick(event) {
+                const redBox=event.target;
+                let leftPos=Math.floor(Math.random()*250);
+                let topPos=Math.floor(Math.random()*350);
+                redBox.style.left=`${leftPos}px`
+                redBox.style.top=`${topPos}px`
+                
+                console.log(score);
+                
+                const scoreBoard=document.querySelector("#scoreBoard");
+                score++;
+                scoreBoard.textContent=`Score: ${score}`;
+            }
+
+
+            return (
+                <div id="outerBox">
+                    <div id="scoreBoard">Score:{score}</div>
+                    <div id="area">
+                        <div onClick={handleClick} id="innerBox"></div>
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<ClickBoxGame />, rootEle);
+    </script>
+</body>
+
+</html>
